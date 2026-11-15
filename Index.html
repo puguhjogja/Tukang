@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomePro - Jasa Maintenance & Renovasi</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root { --primary: #1e3a8a; --accent: #f59e0b; --success: #10b981; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; }
+  .navbar-brand { font-weight: 800; letter-spacing: -0.5px; }
+  .navbar { box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 60%, #60a5fa 100%);
+    color: white; padding: 90px 0 110px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -50px; right: -50px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(245,158,11,.18);
+    pointer-events: none; z-index: 0;
+  }
+  .hero .container { position: relative; z-index: 2; }
+  .hero h1 { font-weight: 800; font-size: 3rem; letter-spacing: -1px; }
+  .btn-accent { background: var(--accent); color: #fff; font-weight: 600; border: none; }
+  .btn-accent:hover { background: #d97706; color: #fff; }
+  .btn-hero-admin {
+    background: rgba(255,255,255,.15); color: #fff; font-weight: 600;
+    border: 2px solid rgba(255,255,255,.5); backdrop-filter: blur(4px);
+  }
+  .btn-hero-admin:hover { background: rgba(255,255,255,.25); color: #fff; border-color: #fff; }
+  .card-service { border: none; border-radius: 16px; overflow: hidden; transition: all .3s; box-shadow: 0 4px 15px rgba(0,0,0,.06); }
+  .card-service:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  .card-service img { height: 180px; object-fit: cover; }
+  .price-tag { color: var(--primary); font-weight: 800; font-size: 1.15rem; }
+  .section-title { font-weight: 800; letter-spacing: -0.5px; }
+  .footer { background: #0f172a; color: #cbd5e1; padding: 40px 0; }
+  .badge-cat { background: rgba(30,58,138,.1); color: var(--primary); font-weight: 600; }
+  .wa-float {
+    position: fixed; bottom: 25px; right: 25px; background: #25d366; color: #fff;
+    width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 30px; box-shadow: 0 6px 20px rgba(37,211,102,.5);
+    z-index: 999; text-decoration: none; transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.1); color: #fff; }
+  .cart-btn { position: relative; }
+  .cart-count {
+    position: absolute; top: -8px; right: -10px; background: #ef4444; color: white;
+    font-size: 11px; border-radius: 50%; width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  @keyframes pop { 0%{transform:scale(.5);} 50%{transform:scale(1.3);} 100%{transform:scale(1);} }
+  .cart-count.animate { animation: pop .3s ease; }
+  .auth-card { max-width: 420px; margin: 0 auto; border: none; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.15); }
+  .stat-card { border-radius: 14px; border: none; color: white; padding: 20px; }
+  .stat-card h3 { font-weight: 800; margin: 0; }
+  .table thead { background: #f1f5f9; }
+  .nav-pills .nav-link.active { background: var(--primary); }
+  .nav-pills .nav-link { color: var(--primary); font-weight: 600; }
+  .badge-status { font-size: 12px; padding: 6px 12px; border-radius: 20px; font-weight: 600; }
+  .status-pending { background: #fef3c7; color: #92400e; }
+  .status-proses { background: #dbeafe; color: #1e40af; }
+  .status-selesai { background: #d1fae5; color: #065f46; }
+  .status-batal { background: #fee2e2; color: #991b1b; }
+  .login-wrap { min-height: calc(100vh - 70px); background: linear-gradient(135deg,#1e3a8a,#3b82f6); display: flex; align-items: center; padding: 40px 20px; }
+  #print-area { position: absolute; left: -9999px; top: 0; }
+  @media print {
+    body * { visibility: hidden !important; }
+    #print-area, #print-area * { visibility: visible !important; }
+    #print-area { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; }
+  }
+  .section-anchor { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-light bg-white sticky-top" id="mainNavbar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <button class="navbar-brand mb-0 btn btn-link text-decoration-none p-0" type="button" onclick="scrollTop()">
+      <i class="bi bi-house-gear-fill text-primary"></i> <span id="brandName">HomePro</span>
+    </button>
+    <button class="btn btn-warning position-relative cart-btn fw-semibold px-3" onclick="openCart()" type="button">
+      <i class="bi bi-cart3"></i> Keranjang
+      <span class="cart-count" id="cartBadge" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== PUBLIC VIEW ========== -->
+<div id="publicView">
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="badge bg-warning text-dark mb-3 px-3 py-2">⚡ Respon Cepat & Terpercaya</span>
+          <h1>Solusi Perbaikan &<br>Renovasi Rumah Anda</h1>
+          <p class="lead mt-3 mb-4">Layanan maintenance profesional: listrik, plumbing, AC, cat, renovasi, dan banyak lagi. Pesan mudah, langsung via WhatsApp!</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-accent btn-lg px-4" type="button" onclick="scrollToSection('layanan')">
+              <i class="bi bi-tools"></i> Layanan
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" type="button" onclick="scrollToSection('tentang')">
+              <i class="bi bi-info-circle"></i> Tentang
+            </button>
+            <button class="btn btn-hero-admin btn-lg px-4" id="adminHeroBtn" type="button" onclick="handleAdminClick()">
+              <i class="bi bi-shield-lock"></i> Admin Login
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center">
+          <i class="bi bi-house-gear" style="font-size: 220px; opacity:.85;"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="layanan" class="py-5 section-anchor">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Layanan Kami</h2>
+        <p class="text-muted">Pilih layanan yang Anda butuhkan dan pesan sekarang</p>
+      </div>
+      <div class="row g-4" id="serviceList">
+        <div class="col-12 text-center text-muted py-4">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-2">Memuat layanan...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang" class="py-5 bg-white section-anchor">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-6">
+          <h2 class="section-title mb-3">Mengapa Memilih Kami?</h2>
+          <p class="text-muted">Kami adalah penyedia jasa maintenance dan renovasi rumah terpercaya dengan pengalaman bertahun-tahun.</p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Teknisi profesional & berpengalaman</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Harga transparan, tanpa biaya tersembunyi</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Garansi pekerjaan</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Pemesanan mudah via WhatsApp</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-4 border-0 shadow-sm" style="border-radius:16px;">
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi bi-geo-alt-fill fs-3 text-primary me-3"></i>
+              <div><div class="fw-bold">Alamat</div><div class="text-muted" id="infoAddress">-</div></div>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi bi-whatsapp fs-3 text-success me-3"></i>
+              <div><div class="fw-bold">WhatsApp</div><div class="text-muted" id="infoWa">-</div></div>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class="bi bi-shop fs-3 text-primary me-3"></i>
+              <div><div class="fw-bold">Nama Usaha</div><div class="text-muted" id="infoName">-</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-0">© <span id="year"></span> <span class="brandName">HomePro</span> — Jasa Maintenance & Renovasi Profesional</p>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float" id="waFloat" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+</div>
+
+<!-- ========== LOGIN VIEW ========== -->
+<div id="loginView" style="display:none">
+  <div class="login-wrap">
+    <div class="card auth-card p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-shield-lock-fill text-primary" style="font-size:48px;"></i>
+        <h3 class="fw-bold mt-2 mb-0">Admin Login</h3>
+        <p class="text-muted small">Masuk ke dashboard admin</p>
+      </div>
+      <div id="loginErr" class="alert alert-danger py-2 small" style="display:none"></div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Username</label>
+        <input type="text" class="form-control" id="loginUser" placeholder="Username" autocomplete="username">
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control" id="loginPass" placeholder="••••••••"
+               autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn btn-primary w-100 py-2 fw-semibold" onclick="doLogin()" id="loginBtn" type="button">
+        <i class="bi bi-box-arrow-in-right"></i> Masuk
+      </button>
+      <button class="btn btn-link w-100 mt-2 text-muted" onclick="backToShop()" type="button">
+        <i class="bi bi-arrow-left"></i> Kembali ke Toko
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN DASHBOARD ========== -->
+<div id="adminView" style="display:none">
+  <nav class="navbar navbar-dark sticky-top" style="background:#1e3a8a;">
+    <div class="container-fluid">
+      <span class="navbar-brand"><i class="bi bi-speedometer2"></i> Admin Dashboard</span>
+      <div>
+        <button class="btn btn-sm btn-warning me-2 fw-semibold" onclick="backToShop()" type="button">
+          <i class="bi bi-shop"></i> Lihat Toko
+        </button>
+        <button class="btn btn-sm btn-danger" onclick="doLogout()" type="button">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-4">
+    <ul class="nav nav-pills mb-4 gap-2 flex-wrap">
+      <li class="nav-item"><button class="nav-link active" data-tab="orders" onclick="switchTab('orders')" type="button"><i class="bi bi-receipt"></i> Pesanan</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="services" onclick="switchTab('services')" type="button"><i class="bi bi-tools"></i> Layanan</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="finance" onclick="switchTab('finance')" type="button"><i class="bi bi-cash-coin"></i> Keuangan</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="settings" onclick="switchTab('settings')" type="button"><i class="bi bi-gear"></i> Pengaturan</button></li>
+    </ul>
+
+    <div id="tab-orders">
+      <h4 class="fw-bold mb-3">Daftar Pesanan</h4>
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3"><div class="stat-card" style="background:#f59e0b"><div class="small">PENDING</div><h3 id="statPending">0</h3></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card" style="background:#3b82f6"><div class="small">PROSES</div><h3 id="statProses">0</h3></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card" style="background:#10b981"><div class="small">SELESAI</div><h3 id="statSelesai">0</h3></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card" style="background:#1e3a8a"><div class="small">TOTAL PENDAPATAN</div><h3 id="statRevenue" style="font-size:20px">Rp0</h3></div></div>
+      </div>
+      <div class="card border-0 shadow-sm"><div class="card-body table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Kode</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="ordersTable"><tr><td colspan="6" class="text-center text-muted py-3">Memuat...</td></tr></tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div id="tab-services" style="display:none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">Kelola Layanan</h4>
+        <button class="btn btn-primary" onclick="openServiceModal()" type="button"><i class="bi bi-plus-lg"></i> Tambah Layanan</button>
+      </div>
+      <div class="card border-0 shadow-sm"><div class="card-body table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Gambar</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Aksi</th></tr></thead>
+          <tbody id="servicesTable"></tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div id="tab-finance" style="display:none">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="fw-bold mb-0">Arus Keuangan</h4>
+        <div>
+          <button class="btn btn-outline-primary" onclick="printFinance()" type="button"><i class="bi bi-printer"></i> Print</button>
+          <button class="btn btn-outline-danger" onclick="exportPDF()" type="button"><i class="bi bi-file-pdf"></i> PDF</button>
+        </div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4"><div class="stat-card" style="background:#10b981"><div class="small">TOTAL PEMASUKAN (SELESAI)</div><h3 id="finIn">Rp0</h3></div></div>
+        <div class="col-md-4"><div class="stat-card" style="background:#ef4444"><div class="small">TOTAL PENGELUARAN</div><h3 id="finOut">Rp0</h3></div></div>
+        <div class="col-md-4"><div class="stat-card" style="background:#1e3a8a"><div class="small">SALDO</div><h3 id="finBalance">Rp0</h3></div></div>
+      </div>
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h6 class="fw-bold">Catat Pengeluaran</h6>
+        <div class="row g-2">
+          <div class="col-md-4"><input class="form-control" id="expDesc" placeholder="Keterangan"></div>
+          <div class="col-md-3"><input class="form-control" id="expAmount" type="number" placeholder="Jumlah (Rp)"></div>
+          <div class="col-md-3"><input class="form-control" id="expDate" type="date"></div>
+          <div class="col-md-2"><button class="btn btn-danger w-100" onclick="addExpense()" type="button">Simpan</button></div>
+        </div>
+      </div></div>
+      <div class="card border-0 shadow-sm"><div class="card-body table-responsive">
+        <h6 class="fw-bold mb-3">Laporan Keuangan</h6>
+        <table class="table align-middle">
+          <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Tipe</th><th class="text-end">Jumlah</th><th>Aksi</th></tr></thead>
+          <tbody id="financeTable"></tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div id="tab-settings" style="display:none">
+      <h4 class="fw-bold mb-3">Pengaturan</h4>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm"><div class="card-body">
+            <h6 class="fw-bold mb-3"><i class="bi bi-shop"></i> Informasi Usaha</h6>
+            <div class="mb-2"><label class="form-label small fw-semibold">Nama Usaha</label><input class="form-control" id="setName"></div>
+            <div class="mb-2"><label class="form-label small fw-semibold">Alamat</label><textarea class="form-control" id="setAddress" rows="2"></textarea></div>
+            <div class="mb-2"><label class="form-label small fw-semibold">No WhatsApp (62xxx)</label><input class="form-control" id="setWa"></div>
+            <button class="btn btn-primary mt-2" onclick="saveInfo()" type="button"><i class="bi bi-save"></i> Simpan</button>
+          </div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm"><div class="card-body">
+            <h6 class="fw-bold mb-3"><i class="bi bi-key"></i> Ganti Password</h6>
+            <div class="mb-2"><label class="form-label small fw-semibold">Password Lama</label><input type="password" class="form-control" id="oldPass" autocomplete="current-password"></div>
+            <div class="mb-2"><label class="form-label small fw-semibold">Password Baru</label><input type="password" class="form-control" id="newPass" autocomplete="new-password"></div>
+            <div class="mb-2"><label class="form-label small fw-semibold">Konfirmasi Password Baru</label><input type="password" class="form-control" id="newPass2" autocomplete="new-password"></div>
+            <button class="btn btn-warning mt-2" onclick="changePass()" type="button"><i class="bi bi-key-fill"></i> Ganti Password</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CART MODAL ========== -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;">
+      <div class="modal-header"><h5 class="modal-title fw-bold"><i class="bi bi-cart3"></i> Keranjang</h5><button class="btn-close" data-bs-dismiss="modal" type="button"></button></div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <hr>
+        <h5 class="fw-bold text-end">Total: <span class="text-primary" id="cartTotal">Rp0</span></h5>
+        <div class="mt-3">
+          <label class="form-label fw-semibold">Nama</label>
+          <input class="form-control mb-2" id="custName" placeholder="Nama Anda">
+          <label class="form-label fw-semibold">Alamat</label>
+          <input class="form-control mb-2" id="custAddress" placeholder="Alamat lengkap">
+          <label class="form-label fw-semibold">No WhatsApp</label>
+          <input class="form-control mb-2" id="custPhone" placeholder="08xxx">
+          <label class="form-label fw-semibold">Catatan (opsional)</label>
+          <textarea class="form-control" id="custNote" rows="2" placeholder="Deskripsi pekerjaan, jadwal, dll"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
+        <button class="btn btn-success" id="checkoutBtn" onclick="checkout(event)" type="button"><i class="bi bi-whatsapp"></i> Checkout via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SERVICE MODAL ========== -->
+<div class="modal fade" id="serviceModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;">
+      <div class="modal-header"><h5 class="modal-title fw-bold" id="serviceModalTitle">Tambah Layanan</h5><button class="btn-close" data-bs-dismiss="modal" type="button"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="svcId">
+        <div class="mb-2"><label class="form-label fw-semibold">Nama Layanan</label><input class="form-control" id="svcName"></div>
+        <div class="mb-2"><label class="form-label fw-semibold">Kategori</label><input class="form-control" id="svcCategory" placeholder="contoh: Listrik, Plumbing"></div>
+        <div class="mb-2"><label class="form-label fw-semibold">Harga (Rp)</label><input type="number" class="form-control" id="svcPrice"></div>
+        <div class="mb-2"><label class="form-label fw-semibold">Deskripsi</label><textarea class="form-control" id="svcDesc" rows="2"></textarea></div>
+        <div class="mb-2"><label class="form-label fw-semibold">URL Gambar (opsional)</label><input class="form-control" id="svcImage" placeholder="https://..."></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Batal</button>
+        <button class="btn btn-primary" onclick="saveService()" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ORDER MODAL ========== -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;">
+      <div class="modal-header"><h5 class="modal-title fw-bold">Detail Pesanan</h5><button class="btn-close" data-bs-dismiss="modal" type="button"></button></div>
+      <div class="modal-body" id="orderDetail"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" onclick="printOrder()" type="button"><i class="bi bi-printer"></i> Print Nota</button>
+        <button class="btn btn-success" onclick="sendOrderWA()" type="button"><i class="bi bi-whatsapp"></i> Kirim ke WhatsApp</button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-area"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+// ============================================================
+//  KONFIGURASI — GANTI DENGAN URL WEB APP APPS SCRIPT ANDA
+// ============================================================
+const API_URL = 'https://script.google.com/macros/s/AKfycbzDc9lfIvqavHaAGymsP8cfcMIW7Rq_PaflAA0qmP1iDAA-ccga0qKaJBcCLx8mSXgW5g/exec';
+
+// ============ STATE ============
+const state = {
+  token: null,
+  services: [],
+  cart: [],
+  info: {},
+  orders: [],
+  currentOrder: null,
+  isSubmitting: false
+};
+let cartModal, serviceModal, orderModal;
+
+// ============ HELPERS ============
+const $ = (id) => document.getElementById(id);
+const rupiah = (n) => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+  });
+}
+function safeErr(e) {
+  if (!e) return 'Terjadi kesalahan';
+  return e.message || String(e) || 'Terjadi kesalahan';
+}
+function safeLocalGet(k, f) { try { return localStorage.getItem(k); } catch (e) { return f; } }
+function safeLocalSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function safeLocalRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+// ============ NAVIGASI ============
+function scrollToSection(id) {
+  try {
+    const pv = $('publicView');
+    if (pv && pv.style.display === 'none') {
+      backToShop();
+      setTimeout(function () { scrollToSection(id); }, 100);
+      return;
+    }
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) { console.error(e); }
+}
+function scrollTop() {
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  catch (e) { window.scrollTo(0, 0); }
+}
+function handleAdminClick() {
+  if (state.token) showAdmin();
+  else showLogin();
+}
+
+function showLogin() {
+  $('publicView').style.display = 'none';
+  $('loginView').style.display = 'block';
+  $('adminView').style.display = 'none';
+  window.scrollTo(0, 0);
+  setTimeout(function () { const u = $('loginUser'); if (u) u.focus(); }, 300);
+}
+function showPublic() {
+  $('publicView').style.display = 'block';
+  $('loginView').style.display = 'none';
+  $('adminView').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+function backToShop() { showPublic(); }
+async function showAdmin() {
+  $('publicView').style.display = 'none';
+  $('loginView').style.display = 'none';
+  $('adminView').style.display = 'block';
+  window.scrollTo(0, 0);
+  switchTab('orders');
+}
+
+// ============ API ============
+async function api(action, data) {
+  if (!API_URL || API_URL.indexOf('GANTI_DENGAN') === 0) {
+    throw new Error('API_URL belum dikonfigurasi. Ganti URL di index.html.');
+  }
+  data = data || {};
+  const payload = Object.assign({ action: action, token: state.token || '' }, data);
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      redirect: 'follow'
+    });
+  } catch (e) {
+    throw new Error('Tidak dapat terhubung ke server.');
+  }
+  if (!res.ok) throw new Error('Server error (' + res.status + ')');
+  let json;
+  try { json = await res.json(); } catch (e) { throw new Error('Respons server tidak valid'); }
+  if (json && json.error) throw new Error(json.error);
+  return json || {};
+}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', async function () {
+  cartModal = new bootstrap.Modal($('cartModal'));
+  serviceModal = new bootstrap.Modal($('serviceModal'));
+  orderModal = new bootstrap.Modal($('orderModal'));
+
+  state.token = safeLocalGet('hp_token', null);
+  try { state.cart = JSON.parse(safeLocalGet('hp_cart', '[]')) || []; } catch (e) { state.cart = []; }
+  if (!Array.isArray(state.cart)) state.cart = [];
+
+  $('year').textContent = new Date().getFullYear();
+  updateCartBadge();
+  updateAdminBtn();
+
+  try { await loadInfo(); } catch (e) { console.warn('Info error:', e); }
+  try { await loadServices(); } catch (e) { console.warn('Services error:', e); }
+
+  if (state.token) {
+    try {
+      await api('getOrders');
+      showAdmin();
+    } catch (e) {
+      state.token = null; safeLocalRemove('hp_token');
+      updateAdminBtn(); showPublic();
+    }
+  } else {
+    showPublic();
+  }
+});
+
+// ============ UI ============
+function updateAdminBtn() {
+  const btn = $('adminHeroBtn');
+  if (!btn) return;
+  btn.innerHTML = state.token
+    ? '<i class="bi bi-speedometer2"></i> Dashboard'
+    : '<i class="bi bi-shield-lock"></i> Admin Login';
+}
+
+async function loadInfo() {
+  const r = await api('getInfo');
+  state.info = r.info || {};
+  applyInfo();
+}
+function applyInfo() {
+  const i = state.info || {};
+  const brand = i.name || 'HomePro';
+  const bn = $('brandName'); if (bn) bn.textContent = brand;
+  document.querySelectorAll('.brandName').forEach(function (e) { e.textContent = brand; });
+  const ia = $('infoAddress'); if (ia) ia.textContent = i.address || '-';
+  const iw = $('infoWa'); if (iw) iw.textContent = i.whatsapp ? '+' + i.whatsapp : '-';
+  const iname = $('infoName'); if (iname) iname.textContent = i.name || '-';
+  const wf = $('waFloat'); if (wf) wf.href = 'https://wa.me/' + (i.whatsapp || '');
+  const sn = $('setName'); if (sn) sn.value = i.name || '';
+  const sa = $('setAddress'); if (sa) sa.value = i.address || '';
+  const sw = $('setWa'); if (sw) sw.value = i.whatsapp || '';
+}
+
+async function loadServices() {
+  const r = await api('getServices');
+  state.services = r.services || [];
+  renderServices();
+}
+
+function renderServices() {
+  const el = $('serviceList');
+  if (!el) return;
+  if (!state.services.length) {
+    el.innerHTML = '<div class="col-12 text-center text-muted py-4">Belum ada layanan</div>';
+    return;
+  }
+  el.innerHTML = state.services.map(function (s) {
+    return '<div class="col-md-6 col-lg-4">' +
+      '<div class="card card-service h-100">' +
+      '<img src="' + esc(s.image || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80') + '" alt="' + esc(s.name) + '" onerror="this.src=\'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80\'">' +
+      '<div class="card-body">' +
+      '<span class="badge badge-cat mb-2">' + esc(s.category || 'Umum') + '</span>' +
+      '<h6 class="fw-bold">' + esc(s.name) + '</h6>' +
+      '<p class="text-muted small mb-2">' + esc(s.description || '') + '</p>' +
+      '<div class="d-flex justify-content-between align-items-center mt-3">' +
+      '<span class="price-tag">' + rupiah(s.price) + '</span>' +
+      '<button class="btn btn-accent btn-sm" onclick="addToCart(' + s.id + ')" type="button"><i class="bi bi-cart-plus"></i> Pesan</button>' +
+      '</div></div></div></div>';
+  }).join('');
+}
+
+// ============ CART ============
+function saveCart() { safeLocalSet('hp_cart', JSON.stringify(state.cart)); }
+function updateCartBadge() {
+  const count = state.cart.reduce(function (a, c) { return a + (Number(c.qty) || 0); }, 0);
+  const b = $('cartBadge'); if (!b) return;
+  b.textContent = count;
+  b.style.display = count ? 'flex' : 'none';
+}
+function addToCart(id) {
+  const s = state.services.find(function (x) { return x.id === id; });
+  if (!s) return;
+  const ex = state.cart.find(function (c) { return c.id === id; });
+  if (ex) ex.qty++;
+  else state.cart.push({ id: s.id, name: s.name, price: s.price, qty: 1 });
+  saveCart(); updateCartBadge();
+  const badge = $('cartBadge');
+  if (badge) {
+    badge.classList.remove('animate'); void badge.offsetWidth; badge.classList.add('animate');
+  }
+}
+function openCart() {
+  if (!cartModal) return;
+  const el = $('cartItems');
+  if (!state.cart.length) {
+    el.innerHTML = '<p class="text-center text-muted py-3">Keranjang kosong</p>';
+  } else {
+    el.innerHTML = state.cart.map(function (c, i) {
+      return '<div class="d-flex justify-content-between align-items-center border-bottom py-2">' +
+        '<div><b>' + esc(c.name) + '</b><br><small class="text-muted">' + rupiah(c.price) + '</small></div>' +
+        '<div class="d-flex align-items-center gap-2">' +
+        '<button class="btn btn-sm btn-outline-secondary" onclick="chQty(' + i + ',-1)" type="button">−</button>' +
+        '<span>' + c.qty + '</span>' +
+        '<button class="btn btn-sm btn-outline-secondary" onclick="chQty(' + i + ',1)" type="button">+</button>' +
+        '<button class="btn btn-sm btn-outline-danger" onclick="rmCart(' + i + ')" type="button"><i class="bi bi-trash"></i></button>' +
+        '</div></div>';
+    }).join('');
+  }
+  $('cartTotal').textContent = rupiah(state.cart.reduce(function (a, c) { return a + c.price * c.qty; }, 0));
+  cartModal.show();
+}
+function chQty(i, d) {
+  if (!state.cart[i]) return;
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  saveCart(); updateCartBadge(); openCart();
+}
+function rmCart(i) { state.cart.splice(i, 1); saveCart(); updateCartBadge(); openCart(); }
+
+async function checkout(ev) {
+  if (state.isSubmitting) return;
+  const btn = (ev && ev.currentTarget) || $('checkoutBtn');
+  if (!state.cart.length) return alert('Keranjang kosong');
+  const name = ($('custName').value || '').trim();
+  const address = ($('custAddress').value || '').trim();
+  const phone = ($('custPhone').value || '').trim();
+  const note = ($('custNote').value || '').trim();
+  if (!name || !address || !phone) return alert('Lengkapi nama, alamat, dan no WhatsApp');
+  if (!/^[0-9+\-\s]{8,20}$/.test(phone)) return alert('No WhatsApp tidak valid');
+
+  state.isSubmitting = true;
+  const oldHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Memproses...';
+
+  try {
+    const items = state.cart.map(function (c) { return { id: c.id, name: c.name, price: c.price, qty: c.qty }; });
+    const r = await api('createOrder', { customer: { name: name, address: address, phone: phone, note: note }, items: items });
+    if (r && r.success) {
+      state.cart = []; saveCart(); updateCartBadge();
+      if (cartModal) cartModal.hide();
+      const wa = (state.info && state.info.whatsapp) || '';
+      const msg = '*PESANAN BARU*\nKode: ' + r.code + '\nNama: ' + name + '\nAlamat: ' + address + '\nNo HP: ' + phone + '\n\n' +
+        items.map(function (i) { return '• ' + i.name + ' x' + i.qty + ' = ' + rupiah(i.price * i.qty); }).join('\n') +
+        '\n\n*Total: ' + rupiah(r.total) + '*\n\nCatatan: ' + (note || '-');
+      if (wa) window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
+      alert('Pesanan berhasil! Kode: ' + r.code);
+    }
+  } catch (e) {
+    alert('Gagal: ' + safeErr(e));
+  } finally {
+    state.isSubmitting = false;
+    btn.disabled = false;
+    btn.innerHTML = oldHtml;
+  }
+}
+
+// ============ LOGIN ============
+async function doLogin() {
+  const u = ($('loginUser').value || '').trim();
+  const p = $('loginPass').value || '';
+  const err = $('loginErr');
+  if (err) { err.style.display = 'none'; err.textContent = ''; }
+  if (!u || !p) {
+    if (err) { err.textContent = 'Username dan password wajib diisi'; err.style.display = 'block'; }
+    return;
+  }
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  const oldHtml = btn.innerHTML;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Memproses...';
+  try {
+    const r = await api('login', { username: u, password: p });
+    if (r && r.token) {
+      state.token = r.token;
+      safeLocalSet('hp_token', r.token);
+      updateAdminBtn();
+      if ($('loginPass')) $('loginPass').value = '';
+      showAdmin();
+    } else {
+      if (err) { err.textContent = 'Login gagal'; err.style.display = 'block'; }
+    }
+  } catch (e) {
+    if (err) { err.textContent = safeErr(e); err.style.display = 'block'; }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = oldHtml;
+  }
+}
+function doLogout() {
+  state.token = null;
+  safeLocalRemove('hp_token');
+  updateAdminBtn();
+  showPublic();
+}
+
+// ============ ADMIN TABS ============
+function switchTab(tab) {
+  ['orders', 'services', 'finance', 'settings'].forEach(function (t) {
+    const el = $('tab-' + t);
+    if (el) el.style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-pills .nav-link').forEach(function (l) {
+    l.classList.toggle('active', l.dataset.tab === tab);
+  });
+  if (tab === 'orders') loadOrders();
+  if (tab === 'services') renderServicesAdmin();
+  if (tab === 'finance') loadFinance();
+  if (tab === 'settings') loadInfo().catch(function () {});
+}
+
+async function loadOrders() {
+  try {
+    const r = await api('getOrders');
+    state.orders = r.orders || [];
+    renderOrders();
+  } catch (e) {
+    const t = $('ordersTable');
+    if (t) t.innerHTML = '<tr><td colspan="6" class="text-center text-danger py-3">Gagal: ' + esc(safeErr(e)) + '</td></tr>';
+  }
+}
+
+function renderOrders() {
+  const o = state.orders;
+  const sp = $('statPending'); if (sp) sp.textContent = o.filter(function (x) { return x.status === 'pending'; }).length;
+  const ss = $('statProses'); if (ss) ss.textContent = o.filter(function (x) { return x.status === 'proses'; }).length;
+  const sS = $('statSelesai'); if (sS) sS.textContent = o.filter(function (x) { return x.status === 'selesai'; }).length;
+  const sr = $('statRevenue'); if (sr) sr.textContent = rupiah(o.filter(function (x) { return x.status === 'selesai'; }).reduce(function (a, x) { return a + x.total; }, 0));
+
+  const tbody = $('ordersTable'); if (!tbody) return;
+  if (!o.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada pesanan</td></tr>';
+    return;
+  }
+  tbody.innerHTML = o.slice().reverse().map(function (o) {
+    const itemsHtml = (o.items || []).map(function (i) { return esc(i.name) + ' x' + i.qty; }).join('<br>');
+    return '<tr>' +
+      '<td><b>' + esc(o.code) + '</b><br><small class="text-muted">' + new Date(o.createdAt).toLocaleString('id-ID') + '</small></td>' +
+      '<td>' + esc(o.customerName) + '<br><small class="text-muted">' + esc(o.customerPhone) + '</small></td>' +
+      '<td><small>' + itemsHtml + '</small></td>' +
+      '<td><b>' + rupiah(o.total) + '</b></td>' +
+      '<td><span class="badge-status status-' + esc(o.status) + '">' + esc((o.status || '').toUpperCase()) + '</span></td>' +
+      '<td><button class="btn btn-sm btn-outline-primary" onclick="viewOrder(\'' + esc(o.code) + '\')" type="button"><i class="bi bi-eye"></i></button> ' +
+      '<div class="dropdown d-inline">' +
+      '<button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" type="button">Status</button>' +
+      '<ul class="dropdown-menu">' +
+      '<li><a class="dropdown-item" href="#" onclick="updateStatus(\'' + esc(o.code) + '\',\'pending\');return false;">Pending</a></li>' +
+      '<li><a class="dropdown-item" href="#" onclick="updateStatus(\'' + esc(o.code) + '\',\'proses\');return false;">Proses</a></li>' +
+      '<li><a class="dropdown-item" href="#" onclick="updateStatus(\'' + esc(o.code) + '\',\'selesai\');return false;">Selesai</a></li>' +
+      '<li><a class="dropdown-item" href="#" onclick="updateStatus(\'' + esc(o.code) + '\',\'batal\');return false;">Batal</a></li>' +
+      '</ul></div></td></tr>';
+  }).join('');
+}
+
+async function updateStatus(code, status) {
+  if (!confirm('Ubah status ' + code + ' menjadi ' + status + '?')) return;
+  try { await api('updateStatus', { code: code, status: status }); loadOrders(); }
+  catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+
+function viewOrder(code) {
+  const o = state.orders.find(function (x) { return x.code === code; });
+  if (!o) return;
+  state.currentOrder = o;
+  const itemsRows = (o.items || []).map(function (i) {
+    return '<tr><td>' + esc(i.name) + '</td><td class="text-end">' + rupiah(i.price) + '</td><td class="text-center">' + i.qty + '</td><td class="text-end">' + rupiah(i.price * i.qty) + '</td></tr>';
+  }).join('');
+  $('orderDetail').innerHTML =
+    '<div class="mb-3">' +
+    '<div class="d-flex justify-content-between"><b>Kode:</b> <span>' + esc(o.code) + '</span></div>' +
+    '<div class="d-flex justify-content-between"><b>Tanggal:</b> <span>' + new Date(o.createdAt).toLocaleString('id-ID') + '</span></div>' +
+    '<div class="d-flex justify-content-between"><b>Status:</b> <span class="badge-status status-' + esc(o.status) + '">' + esc((o.status || '').toUpperCase()) + '</span></div>' +
+    '</div><hr>' +
+    '<h6 class="fw-bold">Pelanggan</h6>' +
+    '<p class="mb-1">' + esc(o.customerName) + '</p>' +
+    '<p class="mb-1 small text-muted">' + esc(o.customerPhone) + '</p>' +
+    '<p class="mb-1 small text-muted">' + esc(o.customerAddress) + '</p>' +
+    (o.note ? '<p class="small fst-italic">Catatan: ' + esc(o.note) + '</p>' : '') +
+    '<hr><h6 class="fw-bold">Item</h6>' +
+    '<table class="table table-sm"><thead><tr><th>Item</th><th class="text-end">Harga</th><th class="text-center">Qty</th><th class="text-end">Subtotal</th></tr></thead>' +
+    '<tbody>' + itemsRows + '</tbody>' +
+    '<tfoot><tr><th colspan="3" class="text-end">TOTAL</th><th class="text-end">' + rupiah(o.total) + '</th></tr></tfoot></table>';
+  if (orderModal) orderModal.show();
+}
+
+function printOrder() {
+  const o = state.currentOrder; if (!o) return;
+  const info = state.info || {};
+  const html =
+    '<div style="width:280px;font-family:\'Courier New\',monospace;font-size:12px;padding:5px">' +
+    '<div style="text-align:center;font-weight:bold;font-size:14px">' + esc(info.name || 'HomePro') + '</div>' +
+    '<div style="text-align:center;font-size:10px">' + esc(info.address || '') + '</div>' +
+    '<div style="text-align:center;font-size:10px">WA: ' + esc(info.whatsapp || '') + '</div>' +
+    '<hr style="border-top:1px dashed #000">' +
+    '<div>No: ' + esc(o.code) + '</div>' +
+    '<div>Tgl: ' + new Date(o.createdAt).toLocaleString('id-ID') + '</div>' +
+    '<div>Cust: ' + esc(o.customerName) + '</div>' +
+    '<div>HP: ' + esc(o.customerPhone) + '</div>' +
+    '<hr style="border-top:1px dashed #000">' +
+    (o.items || []).map(function (i) {
+      return '<div style="display:flex;justify-content:space-between"><span>' + esc(String(i.name).substring(0, 18)) + ' ' + i.qty + 'x</span><span>' + (i.price * i.qty).toLocaleString('id-ID') + '</span></div>';
+    }).join('') +
+    '<hr style="border-top:1px dashed #000">' +
+    '<div style="display:flex;justify-content:space-between;font-weight:bold"><span>TOTAL</span><span>Rp ' + o.total.toLocaleString('id-ID') + '</span></div>' +
+    '<hr style="border-top:1px dashed #000">' +
+    '<div style="text-align:center;font-size:10px">Terima kasih</div>' +
+    '<div style="text-align:center;font-size:10px">' + esc(info.name || '') + '</div></div>';
+  const pa = $('print-area');
+  pa.innerHTML = html;
+  try { window.print(); } catch (e) { alert('Print gagal: ' + safeErr(e)); }
+  setTimeout(function () { pa.innerHTML = ''; }, 1000);
+}
+
+function sendOrderWA() {
+  const o = state.currentOrder; if (!o) return;
+  const info = state.info || {};
+  const phone = String(o.customerPhone || '').replace(/^0/, '62').replace(/\D/g, '');
+  const msg = '*' + (info.name || 'HomePro') + '*\n\nHalo ' + o.customerName + ',\n\nBerikut detail pesanan Anda:\n\n' +
+    'Kode: ' + o.code + '\n' +
+    (o.items || []).map(function (i) { return '• ' + i.name + ' x' + i.qty + ' = Rp' + (i.price * i.qty).toLocaleString('id-ID'); }).join('\n') +
+    '\n\n*Total: Rp' + o.total.toLocaleString('id-ID') + '*\n\nStatus: ' + (o.status || '').toUpperCase() + '\n\nTerima kasih!';
+  window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function renderServicesAdmin() {
+  const tbody = $('servicesTable'); if (!tbody) return;
+  if (!state.services.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Belum ada layanan</td></tr>';
+    return;
+  }
+  tbody.innerHTML = state.services.map(function (s) {
+    return '<tr>' +
+      '<td><img src="' + esc(s.image || '') + '" style="width:60px;height:40px;object-fit:cover;border-radius:6px" onerror="this.style.display=\'none\'"></td>' +
+      '<td><b>' + esc(s.name) + '</b><br><small class="text-muted">' + esc(s.description || '') + '</small></td>' +
+      '<td><span class="badge badge-cat">' + esc(s.category || '-') + '</span></td>' +
+      '<td><b>' + rupiah(s.price) + '</b></td>' +
+      '<td><button class="btn btn-sm btn-outline-primary" onclick="openServiceModal(' + s.id + ')" type="button"><i class="bi bi-pencil"></i></button> ' +
+      '<button class="btn btn-sm btn-outline-danger" onclick="delService(' + s.id + ')" type="button"><i class="bi bi-trash"></i></button></td></tr>';
+  }).join('');
+}
+
+function openServiceModal(id) {
+  if (!serviceModal) return;
+  $('serviceModalTitle').textContent = id ? 'Edit Layanan' : 'Tambah Layanan';
+  $('svcId').value = id || '';
+  if (id) {
+    const s = state.services.find(function (x) { return x.id === id; });
+    if (!s) return;
+    $('svcName').value = s.name || '';
+    $('svcCategory').value = s.category || '';
+    $('svcPrice').value = s.price || '';
+    $('svcDesc').value = s.description || '';
+    $('svcImage').value = s.image || '';
+  } else {
+    ['svcName', 'svcCategory', 'svcPrice', 'svcDesc', 'svcImage'].forEach(function (x) { $(x).value = ''; });
+  }
+  serviceModal.show();
+}
+
+async function saveService() {
+  const id = $('svcId').value;
+  const data = {
+    id: id ? Number(id) : null,
+    name: ($('svcName').value || '').trim(),
+    category: ($('svcCategory').value || '').trim(),
+    price: Number($('svcPrice').value) || 0,
+    description: ($('svcDesc').value || '').trim(),
+    image: ($('svcImage').value || '').trim()
+  };
+  if (!data.name || !data.price) return alert('Nama dan harga wajib diisi');
+  try {
+    await api(id ? 'updateService' : 'createService', { service: data });
+    if (serviceModal) serviceModal.hide();
+    await loadServices();
+    renderServicesAdmin();
+  } catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+
+async function delService(id) {
+  if (!confirm('Hapus layanan ini?')) return;
+  try {
+    await api('deleteService', { id: id });
+    await loadServices();
+    renderServicesAdmin();
+  } catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+
+async function loadFinance() {
+  try {
+    const r = await api('getFinance');
+    const orders = r.orders || [];
+    const expenses = r.expenses || [];
+    let income = 0, expenseTotal = 0;
+    const rows = [];
+    orders.filter(function (o) { return o.status === 'selesai'; }).forEach(function (o) {
+      income += Number(o.total) || 0;
+      rows.push({ date: o.createdAt, desc: 'Order ' + o.code + ' - ' + o.customerName, type: 'in', amount: o.total });
+    });
+    expenses.forEach(function (e) {
+      expenseTotal += Number(e.amount) || 0;
+      rows.push({ date: e.date, desc: e.description, type: 'out', amount: e.amount, id: e.id });
+    });
+    rows.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    $('finIn').textContent = rupiah(income);
+    $('finOut').textContent = rupiah(expenseTotal);
+    $('finBalance').textContent = rupiah(income - expenseTotal);
+    const tbody = $('financeTable');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Belum ada transaksi</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(function (r) {
+      return '<tr>' +
+        '<td>' + new Date(r.date).toLocaleDateString('id-ID') + '</td>' +
+        '<td>' + esc(r.desc) + '</td>' +
+        '<td><span class="badge ' + (r.type === 'in' ? 'bg-success' : 'bg-danger') + '">' + (r.type === 'in' ? 'Pemasukan' : 'Pengeluaran') + '</span></td>' +
+        '<td class="text-end fw-bold ' + (r.type === 'in' ? 'text-success' : 'text-danger') + '">' + (r.type === 'in' ? '+' : '-') + ' ' + rupiah(r.amount) + '</td>' +
+        '<td>' + (r.type === 'out' ? '<button class="btn btn-sm btn-outline-danger" onclick="delExpense(' + r.id + ')" type="button"><i class="bi bi-trash"></i></button>' : '-') + '</td></tr>';
+    }).join('');
+  } catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+
+async function addExpense() {
+  const desc = ($('expDesc').value || '').trim();
+  const amount = Number($('expAmount').value) || 0;
+  const date = $('expDate').value || new Date().toISOString().slice(0, 10);
+  if (!desc || !amount) return alert('Lengkapi keterangan dan jumlah');
+  try {
+    await api('addExpense', { description: desc, amount: amount, date: date });
+    $('expDesc').value = '';
+    $('expAmount').value = '';
+    loadFinance();
+  } catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+async function delExpense(id) {
+  if (!confirm('Hapus pengeluaran ini?')) return;
+  try { await api('deleteExpense', { id: id }); loadFinance(); }
+  catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+
+function printFinance() {
+  const el = $('print-area');
+  const cardBody = $('financeTable').closest('.card-body');
+  if (!cardBody) return;
+  el.innerHTML = '<h4>' + esc((state.info && state.info.name) || 'HomePro') + ' - Laporan Keuangan</h4><p>Tanggal: ' + new Date().toLocaleString('id-ID') + '</p><hr>';
+  el.appendChild(cardBody.cloneNode(true));
+  try { window.print(); } catch (e) { alert('Print gagal: ' + safeErr(e)); }
+  setTimeout(function () { el.innerHTML = ''; }, 1000);
+}
+
+function exportPDF() {
+  if (typeof html2pdf === 'undefined') {
+    alert('Library PDF belum siap.');
+    return;
+  }
+  const el = $('print-area');
+  const cardBody = $('financeTable').closest('.card-body');
+  if (!cardBody) return;
+  el.innerHTML = '<h4>' + esc((state.info && state.info.name) || 'HomePro') + ' - Laporan Keuangan</h4><p>Tanggal: ' + new Date().toLocaleString('id-ID') + '</p><hr>';
+  el.appendChild(cardBody.cloneNode(true));
+  try {
+    html2pdf().from(el).set({
+      margin: 10,
+      filename: 'laporan-keuangan-' + Date.now() + '.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2 },
+      jsPDF: { format: 'a4' }
+    }).save().then(function () { el.innerHTML = ''; }).catch(function (err) {
+      alert('Export PDF gagal: ' + safeErr(err)); el.innerHTML = '';
+    });
+  } catch (e) {
+    alert('Export PDF gagal: ' + safeErr(e));
+  }
+}
+
+async function saveInfo() {
+  const info = {
+    name: ($('setName').value || '').trim(),
+    address: ($('setAddress').value || '').trim(),
+    whatsapp: ($('setWa').value || '').trim().replace(/^0/, '62')
+  };
+  try {
+    await api('saveInfo', { info: info });
+    state.info = info;
+    applyInfo();
+    alert('Informasi disimpan');
+  } catch (e) { alert('Gagal: ' + safeErr(e)); }
+}
+
+// ============ GANTI PASSWORD (FIXED) ============
+async function changePass() {
+  const oldP = $('oldPass').value;
+  const newP = $('newPass').value;
+  const newP2 = $('newPass2').value;
+  if (!oldP || !newP) return alert('Lengkapi semua field');
+  if (newP.length < 6) return alert('Password minimal 6 karakter');
+  if (newP !== newP2) return alert('Konfirmasi password tidak cocok');
+  if (oldP === newP) return alert('Password baru tidak boleh sama dengan yang lama');
+
+  try {
+    const r = await api('changePassword', { oldPassword: oldP, newPassword: newP });
+    alert('✅ Password berhasil diubah!\n\nAnda akan logout otomatis. Silakan login ulang dengan password baru.');
+    // FIX: paksa logout agar token lama tidak dipakai
+    state.token = null;
+    safeLocalRemove('hp_token');
+    updateAdminBtn();
+    ['oldPass', 'newPass', 'newPass2'].forEach(function (x) { const el = $(x); if (el) el.value = ''; });
+    showLogin();
+  } catch (e) {
+    alert('Gagal: ' + safeErr(e));
+  }
+}
+
+// ============ GLOBAL ERROR ============
+window.addEventListener('error', function (e) { console.error('Global error:', e.error || e.message); });
+window.addEventListener('unhandledrejection', function (e) { console.error('Unhandled promise:', e.reason); });
+</script>
+</body>
+</html>
